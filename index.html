@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actual Budget Sync</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0B0F1A;
+            --surface: #131825;
+            --border: #1E2536;
+            --text: #E2E8F0;
+            --muted: #64748B;
+            --accent: #38BDF8;
+            --accent-dim: rgba(56, 189, 248, 0.08);
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 620px;
+            width: 100%;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent);
+            background: var(--accent-dim);
+            border: 1px solid rgba(56, 189, 248, 0.15);
+            padding: 4px 12px;
+            border-radius: 100px;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        .badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h2 {
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            margin-bottom: 1.25rem;
+        }
+
+        .flow {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .flow-node {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.85rem;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: var(--accent-dim);
+            border: 1px solid rgba(56, 189, 248, 0.12);
+            color: var(--text);
+            white-space: nowrap;
+        }
+
+        .flow-arrow {
+            color: var(--muted);
+            font-size: 1.1rem;
+        }
+
+        .details {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0;
+        }
+
+        .detail-row .label {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .detail-row .value {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+
+        .footer {
+            color: var(--muted);
+            font-size: 0.8rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.75rem; }
+            .flow { gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="badge">Personal Finance Tool</div>
+        <h1>Actual Budget Sync</h1>
+        <p class="subtitle">
+            A self-hosted application that syncs bank transaction data to
+            <a href="https://actualbudget.org" style="color: var(--accent); text-decoration: none;">Actual Budget</a>,
+            an open-source envelope budgeting system. Built for personal use.
+        </p>
+
+        <div class="card">
+            <h2>How it works</h2>
+            <div class="flow">
+                <span class="flow-node">Bank Accounts</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-node">Plaid API</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-node">Actual Budget</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Details</h2>
+            <div class="details">
+                <div class="detail-row">
+                    <span class="label">Purpose</span>
+                    <span class="value">Personal budgeting</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Data accessed</span>
+                    <span class="value">Transactions, balances</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Data storage</span>
+                    <span class="value">Self-hosted only</span>
+                </div>
+                <div class="detail-row">
+                    <span class="label">Users</span>
+                    <span class="value">Single user (me)</span>
+                </div>
+            </div>
+        </div>
+
+        <p class="footer">
+            Contact: <a href="mailto:jmitchell.itsec@gmail.com">jmitchell.itsec@gmail.com</a>
+        </p>
+    </div>
+</body>
+</html>
